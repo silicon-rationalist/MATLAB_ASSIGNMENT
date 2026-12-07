@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATLAB Assignment — Group 2 | BAMCS101 | RNSIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       EXACT 4-SHEET A4 PRINT & SCREEN CONFIGURATION
+       ========================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --primary: #6b211a;       /* Deep Terracotta / Oxblood */
+      --primary-mid: #8c2f23;   /* Warm Sienna */
+      --amber: #b45309;         /* Burnished Amber Accent */
+      --ink: #1c1613;           /* Rich Espresso Charcoal */
+      --muted: #574a42;         /* Warm Umber */
+      --border: #dcd0c0;        /* Warm Sand Rule */
+      --border-dark: #5e4b3e;   /* Sepia Table Border */
+      --paper: #fffdf9;         /* Warm Ivory Sheet */
+      --surface: #faf5ed;       /* Soft Cream Tint */
+      --label-bg: #f2e9dc;      /* Warm Linen Header Strip */
+      --code-bg: #fcf8f2;       /* Warm Alabaster Code Panel */
+      --cmd-bg: #fdfaf5;        /* Crisp Warm Output Panel */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: "Source Serif 4", "Libre Baskerville", Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: #e4ddd2;
+      line-height: 1.42;
+      font-optical-sizing: auto;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only Print Toolbar */
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, #43140f 0%, #6b211a 100%);
+      color: #fdf8f2;
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid #d97706;
+      box-shadow: 0 3px 12px rgba(45, 20, 12, 0.25);
+    }
+
+    .print-toolbar .info {
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+
+    .print-toolbar .info span {
+      color: #fcd34d;
+      font-weight: 700;
+    }
+
+    .print-toolbar .print-hint {
+      font-size: 11.8px;
+      color: #f3e8d8;
+      opacity: 0.92;
+    }
+
+    .print-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(252, 211, 77, 0.55);
+      color: #fef3c7;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .print-btn {
+      background: #d97706;
+      color: #ffffff;
+      border: 1px solid #fbbf24;
+      padding: 7px 16px;
+      border-radius: 5px;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .print-btn:hover {
+      background: #b45309;
+    }
+
+    /* Fixed A4 Sheet Container (210mm x 297mm — Strictly 4 Sheets) */
+    .sheet {
+      width: 210mm;
+      height: 296.5mm;
+      margin: 16px auto;
+      background: var(--paper);
+      padding: 9mm 11mm 16mm 11mm;
+      box-shadow: 0 10px 30px rgba(45, 28, 18, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-sheet {
+      border: 2px solid var(--primary);
+      outline: 1px solid var(--amber);
+      outline-offset: -5px;
+      padding: 8.5mm 11mm 24mm 11mm;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        display: block !important;
+        width: 210mm;
+        height: 296mm;
+        min-height: 296mm;
+        max-height: 296mm;
+        margin: 0 !important;
+        padding: 9mm 11mm 16mm 11mm;
+        background: var(--paper) !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        position: relative !important;
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .cover-sheet {
+        padding: 8.5mm 11mm 24mm 11mm;
+      }
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* =========================================================
+       COVER PAGE STYLING (TOP-LEFT & TOP-RIGHT LOGOS, NO CIRCLES)
+       ========================================================= */
+    .inst-header {
+      display: grid;
+      grid-template-columns: 84px 1fr 84px;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 7px;
+      text-align: center;
+    }
+
+    .logo-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-slot img {
+      width: 78px;
+      height: auto;
+      max-height: 82px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .inst-title-block .trust {
+      font-size: 10.8px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .inst-title-block h1 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 19.5px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+      margin: 2px 0;
+    }
+
+    .inst-title-block .sub {
+      font-size: 10.3px;
+      color: #2f2621;
+      line-height: 1.35;
+    }
+
+    .dept-banner {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .dept-banner .dept-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--primary-mid);
+      text-transform: uppercase;
+    }
+
+    .dept-banner .assign-title {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 2px 0 4px;
+      letter-spacing: 0.8px;
+    }
+
+    .course-strip {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr 1fr 0.95fr;
+      border: 1.3px solid var(--border-dark);
+      background: var(--surface);
+      font-size: 11.5px;
+      margin: 5px 0 7px;
+    }
+
+    .course-strip div {
+      padding: 6px 8px;
+      border-right: 1px solid var(--border-dark);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .course-strip div:last-child {
+      border-right: none;
+    }
+
+    .course-strip strong {
+      display: block;
+      font-size: 8.8px;
+      text-transform: uppercase;
+      color: var(--primary-mid);
+      letter-spacing: 0.6px;
+      margin-bottom: 1.5px;
+    }
+
+    .activity-subtitle {
+      text-align: center;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 13px;
+      font-style: italic;
+      color: #422e22;
+      padding: 2px 10px 4px;
+    }
+
+    /* Introduction Visual Row: MATLAB Graphic + GitHub QR Code Card */
+    .intro-visual-row {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 12px;
+      margin: 6px auto 8px;
+      width: 96%;
+      align-items: stretch;
+    }
+
+    .matlab-hero {
+      background: radial-gradient(circle at 50% 35%, #5c2418 0%, #361510 68%, #240e0b 100%);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #8c2f23;
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.25);
+    }
+
+    .matlab-wordmark {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 4.5px;
+      color: #fdf6ec;
+      margin-top: 3px;
+    }
+
+    .github-qr-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.22);
+    }
+
+    .qr-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: 1px solid #e2d6c5;
+      border-radius: 6px;
+      padding: 3px;
+      display: inline-block;
+      line-height: 0;
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 112px;
+      height: 112px;
+    }
+
+    .qr-repo-label {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 8.3px;
+      font-weight: 700;
+      color: var(--primary-mid);
+      line-height: 1.28;
+      text-align: center;
+    }
+
+    /* Cover Details Table */
+    .cover-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 12.8px;
+    }
+
+    .cover-table th,
+    .cover-table td {
+      border: 1.3px solid var(--border-dark);
+      padding: 6.5px 13px;
+      vertical-align: middle;
+    }
+
+    .cover-table th {
+      width: 27%;
+      background: var(--label-bg);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .member-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+    }
+
+    .member-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.6px;
+      padding: 1.5px 0;
+      border-bottom: 1px dashed #d8cbb8;
+    }
+
+    .member-list li:last-child {
+      border-bottom: none;
+    }
+
+    .member-usn {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 11.6px;
+      font-weight: 700;
+      color: var(--primary-mid);
+    }
+
+    /* Pinned Bottom Cover Signature Footer (Works Identically on Screen & Print) */
+    .cover-footer {
+      position: absolute;
+      bottom: 8.5mm;
+      left: 11mm;
+      right: 11mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 8px;
+      border-top: 1.8px solid var(--primary);
+      font-size: 12.4px;
+      background: var(--paper);
+    }
+
+    .cover-footer .sig-box {
+      line-height: 1.42;
+    }
+
+    .cover-footer .sig-label {
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      font-size: 10.2px;
+      letter-spacing: 0.8px;
+      margin-bottom: 2px;
+    }
+
+    /* =========================================================
+       CONTENT PAGES (SHEETS 2, 3, 4): FIT EXACTLY 1 SHEET EACH
+       ========================================================= */
+    .sheet-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--primary);
+      padding-bottom: 3.5px;
+      margin-bottom: 2px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .running-header .rh-left {
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .question-block {
+      border: 1.2px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .q-header {
+      background: linear-gradient(90deg, #5c1c16 0%, #7c2d12 100%);
+      color: #fffaf3;
+      padding: 5.5px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--amber);
+    }
+
+    .q-header h2 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .q-header .q-tag {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 9.8px;
+      background: rgba(254, 243, 199, 0.18);
+      border: 1px solid rgba(252, 211, 77, 0.5);
+      color: #fef3c7;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-statement {
+      background: var(--surface);
+      padding: 6.5px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.8px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .math-inline {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-style: italic;
+    }
+
+    .matrix-row-display {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin: 4px 0;
+    }
+
+    .matrix-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 12px;
+    }
+
+    .matrix-brackets {
+      display: inline-grid;
+      grid-template-columns: repeat(3, minmax(22px, auto));
+      text-align: right;
+      gap: 1.5px 8px;
+      padding: 2px 7px;
+      border-left: 1.6px solid var(--ink);
+      border-right: 1.6px solid var(--ink);
+      border-radius: 3px;
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 10.6px;
+      background: #ffffff;
+    }
+
+    .sub-section-label {
+      background: var(--label-bg);
+      color: var(--primary);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 3.2px 12px;
+      border-bottom: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sub-section-label span:last-child {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 9.4px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sub-section-label:first-of-type {
+      border-top: none;
+    }
+
+    /* Warm Syntax-Highlighted MATLAB Code Block */
+    pre.matlab-code {
+      background: var(--code-bg);
+      border-left: 3.5px solid var(--amber);
+      padding: 6px 12px;
+      font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+      font-size: 10.4px;
+      line-height: 1.35;
+      color: #261e1b;
+      white-space: pre;
+    }
+
+    /* 2-Column Code Layout (Used on Q1) */
+    .code-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--code-bg);
+      border-left: 3.5px solid var(--amber);
+    }
+
+    .code-grid-2col pre.matlab-code {
+      border-left: none;
+      font-size: 9.6px;
+      line-height: 1.31;
+      padding: 5.5px 9px;
+    }
+
+    .code-grid-2col pre.matlab-code:first-child {
+      border-right: 1px dashed #d5c7b4;
+    }
+
+    .cmt { color: #3f6212; font-style: italic; }
+    .kw  { color: #7c2d12; font-weight: 700; }
+    .str { color: #9d174d; }
+    .num { color: #b45309; font-weight: 600; }
+
+    /* Warm Command Window Output Panel */
+    .cmd-window {
+      background: var(--cmd-bg);
+      border-left: 3.5px solid var(--primary);
+      padding: 6px 12px;
+      font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+      font-size: 10.4px;
+      line-height: 1.36;
+      color: #1c1613;
+    }
+
+    .cmd-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+    }
+
+    .cmd-grid-3col {
+      display: grid;
+      grid-template-columns: 0.9fr 1.02fr 1.08fr;
+      gap: 6px 8px;
+    }
+
+    .cmd-block {
+      white-space: pre;
+      background: #ffffff;
+      border: 1px solid #e3d8c8;
+      border-radius: 4px;
+      padding: 5px 9px;
+    }
+
+    .cmd-block.compact {
+      font-size: 9.4px;
+      line-height: 1.3;
+      padding: 4.5px 7px;
+    }
+
+    .cmd-title {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Fraction Display */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 11.4px;
+      line-height: 1.15;
+    }
+    .frac .num-part {
+      border-bottom: 1.2px solid var(--ink);
+      padding: 0 6px 1px;
+    }
+    .frac .den-part {
+      padding: 1px 6px 0;
+    }
+
+    /* Side-by-Side Graph + Analytical Properties Panel (Q2) */
+    .plot-split-wrap {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 12px;
+      align-items: center;
+      padding: 7px 11px;
+      background: var(--cmd-bg);
+      border-left: 3.5px solid var(--primary);
+    }
+
+    .plot-figure-box {
+      display: flex;
+      justify-content: center;
+    }
+
+    .plot-notes-card {
+      background: #ffffff;
+      border: 1px solid #e3d8c8;
+      border-radius: 5px;
+      padding: 8px 11px;
+      font-size: 11px;
+      line-height: 1.42;
+    }
+
+    .plot-notes-card h3 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 11.5px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .plot-notes-card ul {
+      padding-left: 15px;
+      display: grid;
+      gap: 3.5px;
+    }
+
+    .plot-notes-card li strong {
+      color: var(--primary-mid);
+    }
+
+    .doc-end-footer {
+      position: absolute;
+      bottom: 7.5mm;
+      left: 11mm;
+      right: 11mm;
+      padding-top: 4px;
+      border-top: 1.2px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.8px;
+      color: var(--muted);
+      background: var(--paper);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN-ONLY PRINT BAR -->
+  <div class="print-toolbar no-print">
+    <div>
+      <div class="info">
+        <strong>RNSIT — Department of Mathematics</strong> | <span>BAMCS101 MATLAB Assignment (Group – 2)</span>
+      </div>
+      <div class="print-hint">
+        Print Settings: <strong>Paper Size = A4</strong> • <strong>Margins = None / Default</strong> • <strong>Scale = 100%</strong> • <strong>Background graphics = Checked</strong>
+      </div>
+    </div>
+    <div class="print-actions">
+      <span class="page-badge">4 A4 Sheets (Exact)</span>
+      <button class="print-btn" onclick="window.print()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save as A4 PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SHEET 1 OF 4: COVER PAGE (WITH GITHUB QR CODE)
+       ========================================================= -->
+  <section class="sheet cover-sheet">
+    <!-- Institutional Header with Top-Left & Top-Right RNSIT Logos -->
+    <header class="inst-header">
+      <div class="logo-slot">
+        <img src="rnslogo.png" alt="RNS Institute of Technology Crest" />
+      </div>
+      <div class="inst-title-block">
+        <div class="trust">RN SHETTY TRUST®</div>
+        <h1>RNS INSTITUTE OF TECHNOLOGY</h1>
+        <div class="sub">
+          Autonomous Institution Affiliated to Visvesvaraya Technological University, Belagavi<br />
+          Approved by AICTE, New Delhi, Accredited by NAAC with 'A+' Grade<br />
+          RR Nagar, Dr. Vishnuvardhan Road, Bengaluru – 560 098 | Ph: (080) 28611880 / 1 | www.rnsit.ac.in
+        </div>
+      </div>
+      <div class="logo-slot">
+        <img src="25yrslogo.png" alt="25 Years RNSIT Logo" />
+      </div>
+    </header>
+
+    <!-- Department & Assignment Title -->
+    <div class="dept-banner">
+      <div class="dept-name">Department of Mathematics</div>
+      <div class="assign-title">MATLAB ASSIGNMENT</div>
+    </div>
+
+    <!-- Course Metadata Strip -->
+    <div class="course-strip">
+      <div><strong>Subject Code</strong>BAMCS101</div>
+      <div><strong>Course Title</strong>Calculus &amp; Linear Algebra</div>
+      <div><strong>Scheme &amp; Batch</strong>2025 / 2026</div>
+      <div><strong>Group</strong>Group – 2</div>
+    </div>
+
+    <p class="activity-subtitle">
+      A Flip Classroom Activity Exploring Mathematical Concepts Using MATLAB as a CCE Component
+    </p>
+
+    <!-- Introduction Visual Row: MATLAB Surface Logo + GitHub Repository QR -->
+    <div class="intro-visual-row">
+      <div class="matlab-hero">
+        <svg width="164" height="100" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg" aria-label="MATLAB Surface Logo">
+          <defs>
+            <linearGradient id="wingLeft" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#8bb4cc" />
+              <stop offset="100%" stop-color="#487ea3" />
+            </linearGradient>
+            <linearGradient id="ridgeCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="55%" stop-color="#06b6d4" />
+              <stop offset="100%" stop-color="#a5f3fc" />
+            </linearGradient>
+            <linearGradient id="peakFire" x1="20%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="28%" stop-color="#fb923c" />
+              <stop offset="68%" stop-color="#dc2626" />
+              <stop offset="100%" stop-color="#991b1b" />
+            </linearGradient>
+            <linearGradient id="frontGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#b91c1c" />
+              <stop offset="65%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#fcd34d" />
+            </linearGradient>
+          </defs>
+          <polygon points="18,86 68,66 96,84 48,108" fill="url(#wingLeft)" />
+          <path d="M68,66 C92,55 118,22 136,8 C130,36 112,68 96,84 Z" fill="url(#ridgeCyan)" />
+          <path d="M136,8 C154,18 184,78 206,118 C176,104 152,96 132,102 C114,108 104,128 94,140 C82,122 66,112 48,108 C74,94 114,54 136,8 Z" fill="url(#peakFire)" />
+          <path d="M96,84 C114,68 128,34 136,8 C144,44 140,86 132,102 C116,106 104,124 94,140 C86,126 78,116 66,111 Z" fill="url(#frontGlow)" opacity="0.88" />
+        </svg>
+        <div class="matlab-wordmark">MATLAB</div>
+      </div>
+
+      <div class="github-qr-card">
+        <div class="qr-kicker">Scan for MATLAB Source Files</div>
+        <div class="qr-frame">
+          <img src="data:image/png;base64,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" alt="GitHub Repository QR Code" />
+        </div>
+        <div class="qr-repo-label">github.com/silicon-rationalist/<br />MATLAB_ASSIGNMENT</div>
+      </div>
+    </div>
+
+    <!-- Group & Academic Metadata Table -->
+    <table class="cover-table">
+      <tr>
+        <th>Group (Group – 2)</th>
+        <td>
+          <ul class="member-list">
+            <li><span>1. Rakshan S</span> <span class="member-usn">[1RN26CB021-T]</span></li>
+            <li><span>2. Davik S R</span> <span class="member-usn">[1RN26CB027-T]</span></li>
+            <li><span>3. Aditi Bharadwaj</span> <span class="member-usn">[1RN26CB005-T]</span></li>
+            <li><span>4. Akash Tambe</span> <span class="member-usn">[1RN26CB016-T]</span></li>
+            <li><span>5. T Pavan Hathwar</span> <span class="member-usn">[1RN26CB058-T]</span></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>Semester</th>
+        <td>1<sup>st</sup> Semester</td>
+      </tr>
+      <tr>
+        <th>Branch</th>
+        <td>Computer Science and Business Systems [CSBS]</td>
+      </tr>
+      <tr>
+        <th>Section</th>
+        <td>A</td>
+      </tr>
+    </table>
+
+    <!-- Bottom Submission Signatures (Pinned to Bottom of Sheet 1) -->
+    <footer class="cover-footer">
+      <div class="sig-box">
+        <div class="sig-label">Submitted by:</div>
+        <strong>Group – 2</strong><br />
+        I Semester, Dept. of CSBS (Section A)<br />
+        RNS Institute of Technology, Bengaluru
+      </div>
+      <div class="sig-box" style="text-align: right;">
+        <div class="sig-label">Submitted to:</div>
+        <strong>Vaibhavi M S</strong><br />
+        Assistant Professor,<br />
+        Department of Mathematics
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       SHEET 2 OF 4: QUESTION 1 (MATRIX OPERATIONS & EIGENANALYSIS)
+       ========================================================= -->
+  <section class="sheet">
+    <div class="sheet-body">
+      <div class="running-header">
+        <span class="rh-left">RNS INSTITUTE OF TECHNOLOGY — DEPARTMENT OF MATHEMATICS</span>
+        <span>BAMCS101: Calculus &amp; Linear Algebra | Group – 2</span>
+      </div>
+
+      <article class="question-block">
+        <div class="q-header">
+          <h2>Question 1 — Matrix Operations, Eigenanalysis &amp; RREF</h2>
+          <span class="q-tag">Linear Algebra</span>
+        </div>
+
+        <div class="q-statement">
+          Create two matrices:
+          <div class="matrix-row-display">
+            <div class="matrix-wrap">
+              <strong>C =</strong>
+              <div class="matrix-brackets">
+                <span>1</span><span>1</span><span>3</span>
+                <span>1</span><span>3</span><span>-3</span>
+                <span>-2</span><span>-4</span><span>-4</span>
+              </div>
+            </div>
+            <span>and</span>
+            <div class="matrix-wrap">
+              <strong>E =</strong>
+              <div class="matrix-brackets">
+                <span>6</span><span>-2</span><span>2</span>
+                <span>-2</span><span>3</span><span>-1</span>
+                <span>2</span><span>-1</span><span>3</span>
+              </div>
+            </div>
+          </div>
+          Write a MATLAB code to find: <strong>(i)</strong> Addition of C and E, <strong>(ii)</strong> Difference of C and E, <strong>(iii)</strong> Product of C and E, <strong>(iv)</strong> Determinant of C and E, <strong>(v)</strong> Inverse of C and E, <strong>(vi)</strong> Rank of C and E, <strong>(vii)</strong> Eigenvalues and eigenvectors of C and E, and <strong>(viii)</strong> Row reduced echelon form of C and E.
+        </div>
+
+        <div class="sub-section-label">
+          <span>MATLAB Code</span>
+          <span>Q1_MatrixOperations.m</span>
+        </div>
+        <div class="code-grid-2col">
+          <pre class="matlab-code">clc; clear;
+
+<span class="cmt">% Assign values</span>
+c = [<span class="num">1</span>, <span class="num">1</span>, <span class="num">3</span>; <span class="num">1</span>, <span class="num">3</span>, <span class="num">-3</span>; <span class="num">-2</span>, <span class="num">-4</span>, <span class="num">-4</span>];
+e = [<span class="num">6</span>, <span class="num">-2</span>, <span class="num">2</span>; <span class="num">-2</span>, <span class="num">3</span>, <span class="num">-1</span>; <span class="num">2</span>, <span class="num">-1</span>, <span class="num">3</span>];
+
+<span class="cmt">% (i) Addition of matrices</span>
+addition = c + e;
+disp(<span class="str">'Addition='</span>); disp(addition)
+
+<span class="cmt">% (ii) Difference of matrices</span>
+diff = c - e;
+disp(<span class="str">'Difference='</span>); disp(diff)
+
+<span class="cmt">% (iii) Product of matrices</span>
+pdt = c * e;
+disp(<span class="str">'Product='</span>); disp(pdt)
+
+<span class="cmt">% (iv) Determinant of matrices</span>
+det_c = det(c);
+disp(<span class="str">'Determinant of c ='</span>); disp(det_c)
+det_e = det(e);
+disp(<span class="str">'Determinant of e ='</span>); disp(det_e)</pre>
+
+          <pre class="matlab-code"><span class="cmt">% (v) Inverse of matrices</span>
+<span class="kw">if</span> det_c ~= <span class="num">0</span>
+    inv_c = inv(c);
+    disp(<span class="str">'Inverse of c ='</span>); disp(inv_c);
+<span class="kw">else</span>
+    disp(<span class="str">'Matrix c is singular; inverse does not exist.'</span>);
+<span class="kw">end</span>
+<span class="kw">if</span> det_e ~= <span class="num">0</span>
+    inv_e = inv(e);
+    disp(<span class="str">'Inverse of e ='</span>); disp(inv_e);
+<span class="kw">else</span>
+    disp(<span class="str">'Matrix e is singular; inverse does not exist.'</span>);
+<span class="kw">end</span>
+
+<span class="cmt">% (vi) Rank of matrices</span>
+disp(<span class="str">'Rank of c is'</span>); disp(rank(c))
+disp(<span class="str">'Rank of e is'</span>); disp(rank(e))
+
+<span class="cmt">% (vii) Eigenvalues and Eigenvectors</span>
+[eig_vec_c, D_c] = eig(c);
+[eig_vec_e, D_e] = eig(e);
+eig_val_c = diag(D_c); eig_val_e = diag(D_e);
+disp(<span class="str">'Eigen value of c is'</span>); disp(eig_val_c)
+disp(<span class="str">'Eigen vector of c is'</span>); disp(eig_vec_c)
+disp(<span class="str">'Eigen value of e is'</span>); disp(eig_val_e)
+disp(<span class="str">'Eigen vector of e is'</span>); disp(eig_vec_e)
+
+<span class="cmt">% (viii) Row reduced echelon form</span>
+disp(<span class="str">'Row reduced echelon form of c is'</span>); disp(rref(c))
+disp(<span class="str">'Row reduced echelon form of e is'</span>); disp(rref(e))</pre>
+        </div>
+
+        <div class="sub-section-label">
+          <span>Output</span>
+          <span>Command Window</span>
+        </div>
+        <div class="cmd-window">
+          <div class="cmd-grid-3col">
+            <div class="cmd-block compact"><span class="cmd-title">(i) Addition =</span>
+   7   -1    5
+  -1    6   -4
+   0   -5   -1
+
+<span class="cmd-title">(ii) Difference =</span>
+  -5    3    1
+   3    0   -2
+  -4   -3   -7
+
+<span class="cmd-title">(iii) Product =</span>
+  10   -2   10
+  -6   10  -10
+ -12   -4  -12</div>
+
+            <div class="cmd-block compact"><span class="cmd-title">(iv) Determinant of c =</span> -8
+<span class="cmd-title">     Determinant of e =</span> 32.0000
+
+<span class="cmd-title">(v) Inverse of c =</span>
+  3.0000   1.0000   1.5000
+ -1.2500  -0.2500  -0.7500
+ -0.2500  -0.2500  -0.2500
+
+<span class="cmd-title">    Inverse of e =</span>
+  0.2500   0.1250  -0.1250
+  0.1250   0.4375   0.0625
+ -0.1250   0.0625   0.4375
+
+<span class="cmd-title">(vi) Rank of c is</span> 3
+<span class="cmd-title">     Rank of e is</span> 3</div>
+
+            <div class="cmd-block compact"><span class="cmd-title">(vii) Eigen value of c is</span>
+  4.2568 | 0.4033 | -4.6601
+<span class="cmd-title">      Eigen vector of c is</span>
+  0.1030  -0.9130  -0.4851
+ -0.9047   0.4053   0.3731
+  0.4134   0.0465   0.7909
+
+<span class="cmd-title">      Eigen value of e is</span>
+  2.0000 | 2.0000 | 8.0000
+<span class="cmd-title">      Eigen vector of e is</span>
+  0.3651   0.4472  -0.8165
+ -0.1826   0.8944   0.4082
+ -0.9129        0  -0.4082
+
+<span class="cmd-title">(viii) RREF of c &amp; e =</span>
+  1  0  0 | 0  1  0 | 0  0  1 (I₃)</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="doc-end-footer">
+      <span>RNS Institute of Technology — Department of Mathematics (BAMCS101)</span>
+      <span>Page 2 of 4 | Group – 2</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SHEET 3 OF 4: QUESTION 2 & QUESTION 3
+       ========================================================= -->
+  <section class="sheet">
+    <div class="sheet-body">
+      <div class="running-header">
+        <span class="rh-left">RNS INSTITUTE OF TECHNOLOGY — DEPARTMENT OF MATHEMATICS</span>
+        <span>BAMCS101: Calculus &amp; Linear Algebra | Group – 2</span>
+      </div>
+
+      <!-- QUESTION 2 -->
+      <article class="question-block">
+        <div class="q-header">
+          <h2>Question 2 — Implicit Curve Plotting (Strophoid)</h2>
+          <span class="q-tag">Curve Tracing</span>
+        </div>
+
+        <div class="q-statement">
+          Write a MATLAB code to plot a graph of Strophoid <span class="math-inline">y<sup>2</sup>(2 &minus; x) = x<sup>2</sup>(2 + x)</span> with grid.
+        </div>
+
+        <div class="sub-section-label">
+          <span>MATLAB Code</span>
+          <span>Q2_Strophoid.m</span>
+        </div>
+        <pre class="matlab-code"><span class="cmt">% Define the implicit equation of the Strophoid: y^2*(2 - x) = x^2*(2 + x)</span>
+f = @(x, y) y.^<span class="num">2</span> .* (<span class="num">2</span> - x) - x.^<span class="num">2</span> .* (<span class="num">2</span> + x);
+
+<span class="cmt">% Create figure and plot the curve</span>
+figure;
+fimplicit(f, [<span class="num">-3</span> <span class="num">3</span> <span class="num">-6</span> <span class="num">6</span>], <span class="str">'LineWidth'</span>, <span class="num">3</span>, <span class="str">'Color'</span>, <span class="str">'g'</span>);
+grid on;
+axis equal;
+xlabel(<span class="str">'x'</span>);
+ylabel(<span class="str">'y'</span>);
+title(<span class="str">'Strophoid: y^2(2 - x) = x^2(2 + x)'</span>);</pre>
+
+        <div class="sub-section-label">
+          <span>Output</span>
+          <span>Figure Window — fimplicit(f, [-3 3 -6 6])</span>
+        </div>
+        <div class="plot-split-wrap">
+          <div class="plot-figure-box">
+            <svg width="192" height="276" viewBox="0 0 280 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strophoid Plot">
+              <rect x="0" y="0" width="280" height="415" rx="5" fill="#1c1613" stroke="#6b584c" stroke-width="1" />
+              <text x="152" y="20" fill="#fffaf3" font-family="Source Serif 4, Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">
+                Strophoid: y²(2 - x) = x²(2 + x)
+              </text>
+
+              <rect x="52" y="32" width="204" height="342" fill="#120e0c" stroke="#6b584c" stroke-width="1" />
+
+              <!-- Vertical Grid Lines -->
+              <line x1="86" y1="32" x2="86" y2="374" stroke="#362c27" stroke-width="0.9" />
+              <line x1="154" y1="32" x2="154" y2="374" stroke="#52433c" stroke-width="1" />
+              <line x1="222" y1="32" x2="222" y2="374" stroke="#362c27" stroke-width="0.9" />
+
+              <!-- Horizontal Grid Lines -->
+              <line x1="52" y1="89" x2="256" y2="89" stroke="#362c27" stroke-width="0.9" />
+              <line x1="52" y1="146" x2="256" y2="146" stroke="#362c27" stroke-width="0.9" />
+              <line x1="52" y1="203" x2="256" y2="203" stroke="#52433c" stroke-width="1" />
+              <line x1="52" y1="260" x2="256" y2="260" stroke="#362c27" stroke-width="0.9" />
+              <line x1="52" y1="317" x2="256" y2="317" stroke="#362c27" stroke-width="0.9" />
+
+              <!-- Y-Axis Ticks & Labels -->
+              <g fill="#e6dfd5" font-family="JetBrains Mono, Consolas, monospace" font-size="10" text-anchor="end">
+                <text x="45" y="36">6</text>
+                <text x="45" y="93">4</text>
+                <text x="45" y="150">2</text>
+                <text x="45" y="207">0</text>
+                <text x="45" y="264">-2</text>
+                <text x="45" y="321">-4</text>
+                <text x="45" y="377">-6</text>
+              </g>
+
+              <!-- X-Axis Ticks & Labels -->
+              <g fill="#e6dfd5" font-family="JetBrains Mono, Consolas, monospace" font-size="10" text-anchor="middle">
+                <text x="86" y="390">-2</text>
+                <text x="154" y="390">0</text>
+                <text x="222" y="390">2</text>
+              </g>
+
+              <!-- Axis Titles -->
+              <text x="154" y="407" fill="#fffaf3" font-family="Source Serif 4, Georgia, serif" font-size="11.5" font-weight="600" text-anchor="middle">x</text>
+              <text x="16" y="203" fill="#fffaf3" font-family="Source Serif 4, Georgia, serif" font-size="11.5" font-weight="600" text-anchor="middle" transform="rotate(-90 16 203)">y</text>
+
+              <!-- Strophoid Curve Branches -->
+              <polyline fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                points="
+                  86.0,203.0 86.7,196.7 88.7,191.5 92.1,187.4 96.2,184.4 101.0,182.4
+                  106.4,181.3 112.2,181.2 118.0,182.0 124.1,183.7 130.2,186.4 136.3,189.9
+                  142.5,194.2 148.6,199.1 154.0,203.0 160.8,209.2 167.6,216.6 174.4,225.4
+                  181.2,235.9 188.0,248.6 194.8,264.2 198.2,273.5 201.6,284.1 205.0,296.5
+                  208.4,311.3 211.8,329.8 214.2,346.3 215.8,360.3 216.9,374.0
+                " />
+              <polyline fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                points="
+                  86.0,203.0 86.7,209.3 88.7,214.5 92.1,218.6 96.2,221.6 101.0,223.6
+                  106.4,224.7 112.2,224.8 118.0,224.0 124.1,222.3 130.2,219.6 136.3,216.1
+                  142.5,211.8 148.6,206.9 154.0,203.0 160.8,196.8 167.6,189.4 174.4,180.6
+                  181.2,170.1 188.0,157.4 194.8,141.8 198.2,132.5 201.6,121.9 205.0,109.5
+                  208.4,94.7 211.8,76.2 214.2,59.7 215.8,45.7 216.9,32.0
+                " />
+            </svg>
+          </div>
+
+          <div class="plot-notes-card">
+            <h3>Geometric Characteristics of the Strophoid</h3>
+            <ul>
+              <li><strong>Implicit Equation:</strong> <span class="math-inline">y<sup>2</sup>(2 &minus; x) = x<sup>2</sup>(2 + x)</span> with parameter <em>a</em> = 2.</li>
+              <li><strong>Symmetry:</strong> Symmetric about the <em>x</em>-axis since only even powers of <em>y</em> appear.</li>
+              <li><strong>Node at Origin:</strong> Self-intersects at (0, 0) with perpendicular tangents <em>y = &plusmn;x</em>.</li>
+              <li><strong>Closed Loop:</strong> Bounded over <em>x</em> &isin; [&minus;2, 0], reaching a vertex at (&minus;2, 0).</li>
+              <li><strong>Asymptotic Behavior:</strong> Approaches the vertical asymptote <em>x = 2</em> as <em>y &rarr; &plusmn;&infin;</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUESTION 3 -->
+      <article class="question-block">
+        <div class="q-header">
+          <h2>Question 3 — Symbolic Differentiation</h2>
+          <span class="q-tag">Differential Calculus</span>
+        </div>
+
+        <div class="q-statement">
+          Write a MATLAB code to find the derivative of
+          <span class="frac">
+            <span class="num-part">1</span>
+            <span class="den-part">sin <em>x</em> + cos <em>x</em></span>
+          </span>
+          with respect to <em>x</em>.
+        </div>
+
+        <div class="sub-section-label">
+          <span>MATLAB Code</span>
+          <span>Q3_Derivative.m</span>
+        </div>
+        <pre class="matlab-code"><span class="cmt">% Define the symbolic variable</span>
+syms x
+
+<span class="cmt">% Define the function</span>
+f = <span class="num">1</span>/(sin(x) + cos(x));
+
+<span class="cmt">% Compute the first derivative with respect to x</span>
+df = diff(f, x);
+
+<span class="cmt">% Display the result in a readable format</span>
+disp(<span class="str">'Derivative:'</span>)
+display(df)</pre>
+
+        <div class="sub-section-label">
+          <span>Output</span>
+          <span>Command Window</span>
+        </div>
+        <div class="cmd-window">
+          <div class="cmd-block"><span class="cmd-title">&gt;&gt; clear all</span>
+<span class="cmd-title">&gt;&gt; Q3</span>
+Derivative:
+-(2^(1/2)*cos(x + pi/4))/(sin(2*x) + 1)</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="doc-end-footer">
+      <span>RNS Institute of Technology — Department of Mathematics (BAMCS101)</span>
+      <span>Page 3 of 4 | Group – 2</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SHEET 4 OF 4: QUESTION 4 & QUESTION 5 (SINGLE-LINED CODE)
+       ========================================================= -->
+  <section class="sheet">
+    <div class="sheet-body">
+      <div class="running-header">
+        <span class="rh-left">RNS INSTITUTE OF TECHNOLOGY — DEPARTMENT OF MATHEMATICS</span>
+        <span>BAMCS101: Calculus &amp; Linear Algebra | Group – 2</span>
+      </div>
+
+      <!-- QUESTION 4 -->
+      <article class="question-block">
+        <div class="q-header">
+          <h2>Question 4 — Complex Number Evaluation</h2>
+          <span class="q-tag">Complex Arithmetic</span>
+        </div>
+
+        <div class="q-statement">
+          Evaluate
+          <span class="frac">
+            <span class="num-part">1 + 2<em>i</em></span>
+            <span class="den-part">2 &minus; 3<em>i</em></span>
+          </span>
+          by writing a simple MATLAB code.
+        </div>
+
+        <div class="sub-section-label">
+          <span>MATLAB Code</span>
+          <span>Q4_ComplexEval.m</span>
+        </div>
+        <pre class="matlab-code">clc;
+clear;
+a = <span class="num">1</span> + <span class="num">2i</span>;
+b = <span class="num">2</span> - <span class="num">3i</span>;
+c = a / b;
+fprintf(<span class="str">'Result = %.4f %+.4fi\n'</span>, real(c), imag(c));</pre>
+
+        <div class="sub-section-label">
+          <span>Output</span>
+          <span>Command Window</span>
+        </div>
+        <div class="cmd-window">
+          <div class="cmd-block">Result = -0.3077 +0.5385i</div>
+        </div>
+      </article>
+
+      <!-- QUESTION 5 (EVERY LINE OF CODE SINGLE-LINED, FULL WIDTH) -->
+      <article class="question-block">
+        <div class="q-header">
+          <h2>Question 5 — Scalar Arithmetic, Trigonometric &amp; Exponential Operations</h2>
+          <span class="q-tag">Numerical Computation</span>
+        </div>
+
+        <div class="q-statement">
+          Assign <strong><em>p</em> = 896</strong> and <strong><em>q</em> = 492</strong>. Write a MATLAB code to find: <strong>(i)</strong> Addition of <em>p</em> and <em>q</em>, <strong>(ii)</strong> Difference of <em>p</em> and <em>q</em>, <strong>(iii)</strong> Product of <em>p</em> and <em>q</em>, <strong>(iv)</strong> Division of <em>q</em> by <em>p</em>, <strong>(v)</strong> Sine of <em>p</em> and <em>q</em>, <strong>(vi)</strong> Exponential of <em>p</em> and <em>q</em>, and <strong>(vii)</strong> Product of tangent of <em>p</em> and <em>q</em>.
+        </div>
+
+        <div class="sub-section-label">
+          <span>MATLAB Code</span>
+          <span>Q5_ScalarOperations.m</span>
+        </div>
+        <pre class="matlab-code" style="font-size: 9.8px; line-height: 1.32; padding: 5px 12px;">clc;
+clear;
+p = <span class="num">896</span>;                        <span class="cmt">% Assign p</span>
+q = <span class="num">492</span>;                        <span class="cmt">% Assign q</span>
+addition = p + q;               <span class="cmt">% (i) Addition of p and q</span>
+difference = p - q;             <span class="cmt">% (ii) Difference of p and q</span>
+product = p * q;                <span class="cmt">% (iii) Product of p and q</span>
+division = q / p;               <span class="cmt">% (iv) Division of q by p</span>
+sine_p = sin(p);                <span class="cmt">% (v) Sine of p</span>
+sine_q = sin(q);                <span class="cmt">% (v) Sine of q</span>
+exp_p = exp(p);                 <span class="cmt">% (vi) Exponential of p</span>
+exp_q = exp(q);                 <span class="cmt">% (vi) Exponential of q</span>
+tan_product = tan(p) * tan(q);  <span class="cmt">% (vii) Product of tangent of p and q</span>
+fprintf(<span class="str">'Addition = %f\n'</span>, addition);
+fprintf(<span class="str">'Difference = %f\n'</span>, difference);
+fprintf(<span class="str">'Product = %f\n'</span>, product);
+fprintf(<span class="str">'Division = %f\n'</span>, division);
+fprintf(<span class="str">'Sine of p = %f\n'</span>, sine_p);
+fprintf(<span class="str">'Sine of q = %f\n'</span>, sine_q);
+fprintf(<span class="str">'Exponential of p = %e\n'</span>, exp_p);
+fprintf(<span class="str">'Exponential of q = %e\n'</span>, exp_q);
+fprintf(<span class="str">'Product of tangents = %f\n'</span>, tan_product);</pre>
+
+        <div class="sub-section-label">
+          <span>Output</span>
+          <span>Command Window</span>
+        </div>
+        <div class="cmd-window">
+          <div class="cmd-grid-2col">
+            <div class="cmd-block" style="font-size: 10px; line-height: 1.35; padding: 4.5px 9px;">Addition = 1388.000000
+Difference = 404.000000
+Product = 440832.000000
+Division = 0.549107
+Sine of p = -0.602072</div>
+            <div class="cmd-block" style="font-size: 10px; line-height: 1.35; padding: 4.5px 9px;">Sine of q = 0.942504
+Exponential of p = Inf
+Exponential of q = 4.708527e+213
+Product of tangents = -2.126622</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="doc-end-footer">
+      <span>RNS Institute of Technology — Department of Mathematics (BAMCS101)</span>
+      <span>Page 4 of 4 | Group – 2 | I Semester CSBS (Section A)</span>
+    </div>
+  </section>
+
+</body>
+</html>
